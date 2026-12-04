@@ -3,229 +3,487 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>John Tech Labs — Tiny Crown: Reino Pequenino</title>
-  <meta name="description" content="Tiny Crown: Reino Pequenino é um jogo infantil de estratégia (Tower Defense) leve, gratuito, offline e com Classificação Livre, criado pela John Tech Labs para Android.">
-  <meta name="theme-color" content="#1b3b6f">
-  <meta property="og:title" content="Tiny Crown: Reino Pequenino — John Tech Labs">
-  <meta property="og:description" content="Jogo infantil de estratégia e defesa em miniatura 3D, gratuito, offline e com Classificação Livre para toda a família.">
+  <title>John Tech Labs — Jogos e Aplicativos para Família</title>
+  <meta name="description" content="Portfólio oficial da John Tech Labs: estúdio independente focado em jogos leves, offline e seguros para toda a família no Android.">
+  <meta name="theme-color" content="#152e59">
+  <meta property="og:title" content="John Tech Labs — Portfólio Oficial">
+  <meta property="og:description" content="Conheça os jogos e projetos independentes da John Tech Labs, começando por Tiny Crown: Reino Pequenino.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jonathashenrique.github.io/">
-  <link rel="icon" href="assets/icon-crown.svg" type="image/svg+xml">
+  <link rel="icon" href="reino-pequenino/assets/icon-crown.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --royal-deep: #152e59;
+      --royal-blue: #1b3b6f;
+      --royal-bright: #3f7fe0;
+      --gold-light: #ffe27a;
+      --gold: #ffc93c;
+      --cream-bg: #fffbf2;
+      --cream-card: #fff3d6;
+      --ink: #2b1b12;
+      --ink-soft: #4a3426;
+      --white: #ffffff;
+      --border-warm: #ebd6a7;
+      --shadow-soft: 0 12px 28px rgba(27, 59, 111, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Fredoka", "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 201, 60, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(63, 127, 224, 0.10) 0%, transparent 40%);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    /* Cabeçalho */
+    .site-header {
+      background: var(--royal-deep);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--royal-bright), var(--royal-blue));
+      border: 2px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .nav-link {
+      color: #e6eefc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold-light);
+    }
+
+    /* Topo do Estúdio */
+    .studio-hero {
+      background: linear-gradient(155deg, var(--royal-deep) 0%, var(--royal-blue) 65%, #27539c 100%);
+      color: var(--white);
+      padding: 2.8rem 0 3.1rem;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .studio-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 201, 60, 0.55);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .studio-hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      line-height: 1.15;
+    }
+
+    .studio-hero h1 span { color: var(--gold); }
+
+    .studio-hero p {
+      margin: 0;
+      max-width: 60ch;
+      color: #eaf1ff;
+      font-size: 1.06rem;
+    }
+
+    main { flex: 1; }
+
+    .section { padding: 2.75rem 0; }
+    .section-title {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      color: var(--royal-blue);
+    }
+
+    .section-lead {
+      margin: 0 0 1.65rem;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    /* Card de Destaque */
+    .featured-card {
+      background: var(--white);
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .featured-media {
+      background: var(--royal-deep);
+      position: relative;
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 960 / 520;
+      object-fit: cover;
+    }
+
+    .featured-body {
+      padding: 1.65rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .game-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .game-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(27, 59, 111, 0.2);
+    }
+
+    .game-head h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--royal-blue);
+      line-height: 1.2;
+    }
+
+    .game-head small {
+      display: block;
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--cream-card);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-free {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .featured-desc {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.35rem;
+      border-radius: 14px;
+      border: 2px solid #b45309;
+      box-shadow: 0 4px 0 #b45309;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--royal-blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.35rem;
+      border-radius: 14px;
+      border: 2px solid var(--royal-deep);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-store:hover { background: var(--royal-bright); }
+
+    /* Seção Em Breve */
+    .soon-section {
+      padding: 0 0 3.25rem;
+    }
+
+    .soon-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .soon-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px dashed var(--border-warm);
+      border-radius: 16px;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .soon-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--royal-blue);
+      background: #e6eefc;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .soon-card h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .soon-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    /* Rodapé */
+    .site-footer {
+      background: var(--royal-deep);
+      color: #e2ecfc;
+      padding: 1.85rem 0;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-copy { margin: 0; font-size: 0.92rem; color: #c7d6f0; }
+
+    @media (min-width: 740px) {
+      .featured-card {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+      .featured-body {
+        padding: 2rem;
+      }
+      .soon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-wrap {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#topo" aria-label="John Tech Labs - Página inicial">
-        <img class="brand-icon" src="assets/icon-crown.svg" alt="Ícone da coroa do Tiny Crown" width="40" height="40">
+      <a class="brand" href="./" aria-label="John Tech Labs - Página inicial">
+        <span class="brand-mark" aria-hidden="true">JT</span>
         <span>John Tech Labs</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a class="nav-link" href="#destaques">Destaques</a>
-        <a class="nav-link" href="#galeria">Telas</a>
-        <a class="nav-link" href="#estudio">Estúdio</a>
-        <a class="nav-link" href="privacidade.html">Privacidade</a>
+        <a class="nav-link" href="#projetos">Projetos</a>
+        <a class="nav-link" href="#em-breve">Em breve</a>
+        <a class="nav-link" href="/reino-pequenino/">Tiny Crown</a>
       </nav>
     </div>
   </header>
 
-  <main id="topo">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="studio-kicker">
-            <span aria-hidden="true">★</span>
-            <span>John Tech Labs apresenta</span>
-          </div>
-          <h1 class="hero-title">
-            <span>Tiny Crown:</span><br>
-            Reino Pequenino
-          </h1>
-          <p class="hero-subtitle">
-            Um jogo infantil de estratégia (<em>Tower Defense</em>) leve, gratuito e offline. Ajude o jovem Rei Teodoro e seu cavalo Biscoito a defender a vila e reconquistar as seis estrelas da coroa em uma aventura segura com <strong>Classificação Livre</strong> para toda a família.
-          </p>
+  <section class="studio-hero">
+    <div class="container">
+      <span class="studio-kicker">Estúdio Independente Brasileiro</span>
+      <h1><span>John Tech Labs</span> · Jogos e Apps para Toda a Família</h1>
+      <p>
+        Criamos experiências digitais leves, criativas e confiáveis para Android, com foco em diversão acessível, uso offline e respeito à privacidade de crianças e pais.
+      </p>
+    </div>
+  </section>
 
-          <div class="badges" aria-label="Características principais">
-            <span class="badge badge-free">Classificação Livre</span>
-            <span class="badge">100% Offline</span>
-            <span class="badge">Gratuito no Android</span>
-          </div>
-
-          <div class="cta-row">
-            <a
-              class="btn-play"
-              href="https://play.google.com/store/apps/details?id=com.johntechlabs.tinycrown"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4.5 2.7c-.3.2-.5.6-.5 1.1v16.4c0 .5.2.9.5 1.1l.1.1 9.2-9.2v-.2L4.6 2.6l-.1.1zm12.3 12.1-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.6 0 2.2l-3.6 2-.1.1z"/>
-              </svg>
-              <span>Baixar no Google Play</span>
-            </a>
-            <a class="btn-secondary" href="#galeria">Ver telas do jogo</a>
-          </div>
-        </div>
-
-        <div class="hero-showcase">
-          <img
-            class="hero-showcase-img"
-            src="assets/print-batalha.webp"
-            alt="Rei Teodoro defendendo o acampamento em Tiny Crown: Reino Pequenino"
-            width="960"
-            height="520"
-            loading="eager"
-          >
-          <div class="hero-showcase-caption">
-            <span class="hero-crown-chip">
-              <img src="assets/icon-crown.svg" alt="" width="24" height="24">
-              Miniatura 3D Isométrica
-            </span>
-            <span>Jogue com apenas um dedo</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="destaques" class="section">
+  <main>
+    <section id="projetos" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Por que pais e crianças adoram</h2>
-          <p class="section-lead">
-            Desenvolvido para unir raciocínio, humor leve e tranquilidade para toda a família.
-          </p>
-        </div>
+        <h2 class="section-title">Projeto em Destaque</h2>
+        <p class="section-lead">Conheça nosso lançamento principal disponível para Android.</p>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="M9 12l2 2 4-4"/>
-              </svg>
-            </div>
-            <h3>Pensado para crianças e famílias</h3>
-            <p>Classificação Livre, visual colorido sem violência gráfica e ambiente seguro para jogar com tranquilidade.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18"/>
-                <path d="M5 21V9l3-2 4 2 4-2 3 2v12"/>
-                <path d="M10 21v-5a2 2 0 0 1 4 0v5"/>
-              </svg>
-            </div>
-            <h3>Estratégia divertida e acessível</h3>
-            <p>Construa e evolua sua vila, recrute arqueiros, erga muralhas e defenda o reino com controles simples de um polegar.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 8.82a15 15 0 0 1 20 0"/>
-                <path d="M5 12.86a10 10 0 0 1 14 0"/>
-                <path d="M8.5 16.43a5 5 0 0 1 7 0"/>
-                <path d="M2 2l20 20"/>
-              </svg>
-            </div>
-            <h3>Jogue offline em qualquer lugar</h3>
-            <p>Funciona sem internet em viagens, passeios ou em casa, salvando seu progresso diretamente no aparelho.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </div>
-            <h3>Feito com carinho</h3>
-            <p>Projeto independente desenvolvido em família, pensado nos detalhes para divertir sem pressa e sem complicação.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="galeria" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Conheça o Reino Pequenino</h2>
-          <p class="section-lead">
-            Da Vila do Rei às batalhas contra os monstros da bruma, tudo em estilo miniatura colecionável.
-          </p>
-        </div>
-
-        <div class="gallery-grid">
-          <figure class="shot-card">
+        <article class="featured-card">
+          <div class="featured-media">
             <img
-              src="assets/print-vila.webp"
-              alt="Tela da Vila do Rei com prédios medievais coloridos em Tiny Crown"
+              src="reino-pequenino/assets/print-batalha.webp"
+              alt="Cena de gameplay de Tiny Crown: Reino Pequenino"
               width="960"
               height="520"
-              loading="lazy"
-            >
-            <figcaption>
-              <strong>Vila do Rei</strong>
-              <span>Evolua quartel, ferraria, moinho e estábulo para fortalecer seus defensores.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <img
-              src="assets/print-batalha.webp"
-              alt="Cena de batalha isométrica com arqueiros, muralhas e o Rei Teodoro"
-              width="960"
-              height="520"
-              loading="lazy"
-            >
-            <figcaption>
-              <strong>Defesa em Ação</strong>
-              <span>Posicione torres e paliçadas, recolha capacetes da bruma e negocie com Tobias.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <img
-              src="assets/print-vitoria.webp"
-              alt="Tela de vitória com três estrelas douradas em Tiny Crown"
-              width="960"
-              height="520"
-              loading="lazy"
-            >
-            <figcaption>
-              <strong>60 Fases e Desafios</strong>
-              <span>Conquiste estrelas, libere heróis e complete o álbum de figurinhas do reino.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="estudio" class="section">
-      <div class="container">
-        <div class="studio-box">
-          <div class="studio-badge-wrap">
-            <img
-              class="studio-emblem"
-              src="assets/icon-crown.svg"
-              alt="Emblema da John Tech Labs"
-              width="112"
-              height="112"
-              loading="lazy"
             >
           </div>
-          <div class="studio-copy">
-            <h2>Sobre a John Tech Labs</h2>
-            <p>
-              A <strong>John Tech Labs</strong> é um estúdio independente brasileiro dedicado a criar jogos e aplicativos leves, seguros e acolhedores para dispositivos Android.
+          <div class="featured-body">
+            <div class="game-head">
+              <img
+                class="game-icon"
+                src="reino-pequenino/assets/icon-crown.svg"
+                alt="Ícone de Tiny Crown: Reino Pequenino"
+                width="56"
+                height="56"
+              >
+              <div>
+                <h3>Tiny Crown: Reino Pequenino</h3>
+                <small>Estratégia &amp; Tower Defense 3D</small>
+              </div>
+            </div>
+
+            <div class="badges">
+              <span class="badge badge-free">Classificação Livre</span>
+              <span class="badge">100% Offline</span>
+              <span class="badge">Gratuito</span>
+            </div>
+
+            <p class="featured-desc">
+              Defenda a vila ao lado do jovem Rei Teodoro e do cavalo Biscoito! Construa torres, recrute arqueiros e avance por 60 fases coloridas com controle simples de um polegar.
             </p>
-            <p>
-              Nosso compromisso é entregar experiências acessíveis que estimulem a criatividade e a estratégia, respeitando o tempo e a privacidade de crianças, pais e responsáveis.
-            </p>
+
+            <div class="actions">
+              <a class="btn-primary" href="/reino-pequenino/">Acessar página do jogo</a>
+              <a
+                class="btn-store"
+                href="https://play.google.com/store/apps/details?id=com.johntechlabs.tinycrown"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Baixar no Google Play
+              </a>
+            </div>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="em-breve" class="soon-section">
+      <div class="container">
+        <h2 class="section-title">Em breve</h2>
+        <p class="section-lead">Novos projetos estão em planejamento na bancada da John Tech Labs.</p>
+
+        <div class="soon-grid">
+          <article class="soon-card">
+            <span class="soon-pill">Em desenvolvimento</span>
+            <h3>Novos mundos e desafios</h3>
+            <p>Expansões de conteúdo, ajustes visuais e otimizações contínuas para o Reino Pequenino.</p>
+          </article>
+          <article class="soon-card">
+            <span class="soon-pill">Próximo projeto</span>
+            <h3>Novo jogo mobile familiar</h3>
+            <p>Mais um título independente leve, offline e pensado para jogar em família no Android.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -235,14 +493,9 @@
     <div class="container footer-wrap">
       <p class="footer-copy">© 2026 John Tech Labs. Todos os direitos reservados.</p>
       <div class="footer-links">
-        <a href="privacidade.html">Política de Privacidade</a>
-        <a
-          href="https://play.google.com/store/apps/details?id=com.johntechlabs.tinycrown"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Google Play Store
-        </a>
+        <a href="/reino-pequenino/">Tiny Crown: Reino Pequenino</a>
+        <a href="/reino-pequenino/privacidade.html">Política de Privacidade</a>
+        <a href="https://play.google.com/store/apps/details?id=com.johntechlabs.tinycrown" target="_blank" rel="noopener noreferrer">Google Play Store</a>
       </div>
     </div>
   </footer>
